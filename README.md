@@ -29,7 +29,7 @@ One gzipped JSON document. Top-level fields:
 | `ladd_applied` | Date of the FAA LADD list this build was filtered against. A file without it must be refused. |
 | `ladd_entries`, `ladd_suppressed` | Size of that list, and how many identifiers the build suppressed |
 | `collection_start` | First day of collection behind the file |
-| `min_observations`, `leg_dormant_days` | Build thresholds, below |
+| `min_observations`, `leg_dormant_days`, `leg_max_age_days` | Build thresholds, below |
 | `attribution`, `licence`, `licence_url`, `home` | Provenance and terms, below |
 | `routes` | The data |
 
@@ -55,8 +55,13 @@ being flown.
 * A leg needs at least `min_observations` observations.
 * A leg not seen for `leg_dormant_days` is left out when the same callsign has
   flown another leg within that time. This drops routes a flight number no
-  longer flies. A callsign whose legs are all quiet keeps them.
-* Positions, tracks, times, owners, registrants and Mode S addresses are not
+  longer flies.
+* No leg unseen for `leg_max_age_days` is published. A callsign with no leg
+  left is not in the file; it returns in the next daily build after it is
+  seen again. The file covers what is flying now and is not a history.
+* Typical flight times are published for `COMMERCIAL` and `CARGO` legs where
+  known, as `t` inside the leg. The file's own `keys.t` describes the layout.
+* Positions, tracks, owners, registrants and Mode S addresses are not
   published.
 
 ## LADD
